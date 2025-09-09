@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Plant a Tree Campaign</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+   
+    .spinner {
+      border: 4px solid rgba(0,0,0,0.08);
+      border-top-color: rgba(0,0,0,0.6);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg) } }
+   
+    .toast { transition: transform .25s, opacity .25s }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+  
+  <header class="bg-white shadow-sm sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-4">
+          <div class="text-green-700 font-extrabold text-xl">🌱 GreenRoot</div>
+        </div>
+        <nav class="hidden md:flex gap-6">
+          <a href="#" class="hover:text-green-700">Home</a>
+          <a href="#about" class="hover:text-green-700">About</a>
+          <a href="#impact" class="hover:text-green-700">Impact</a>
+          <a href="#plants" class="hover:text-green-700">Plants</a>
+        </nav>
+        <div class="flex items-center gap-4">
+          <button id="plantNowBtn" class="bg-green-600 text-white px-4 py-2 rounded-md shadow hover:opacity-95">Plant a Tree</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  
+  <section class="relative">
+    <div class="h-64 md:h-96 bg-[url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1400&q=80')] bg-cover bg-center flex items-center">
+      <div class="max-w-7xl mx-auto px-6 text-center w-full">
+        <h1 class="text-white text-3xl md:text-5xl font-bold drop-shadow-lg">Plant Trees • Restore Tomorrow</h1>
+        <p class="text-white/90 mt-2 md:mt-4 md:text-lg drop-shadow">Join our campaign to make cities greener one sapling at a time.</p>
+        <div class="mt-6">
+          <button id="bannerPlantBtn" class="bg-white/90 text-green-700 px-6 py-3 rounded-lg font-semibold shadow">Plant with Us</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10">
+    <div class="bg-white rounded-xl shadow-lg p-6">
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        
+        <aside class="lg:col-span-1">
+          <h3 class="font-semibold mb-3">Categories</h3>
+          <div id="categories" class="flex flex-col gap-2"></div>
+        </aside>
+
+        
+        <section id="plants" class="lg:col-span-3">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-bold">Available Trees</h2>
+            <div id="loadingIndicator" class="flex items-center gap-2 opacity-0 invisible">
+              <div class="spinner"></div>
+              <span class="text-sm text-slate-500">Loading...</span>
+            </div>
+          </div>
+
+          <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+      </div>
+
+      
+      <section id="about" class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1200&q=80" alt="about" class="rounded-lg shadow-md w-full h-64 object-cover">
+        <div>
+          <h3 class="text-2xl font-bold">About the Campaign</h3>
+          <p class="mt-3 text-slate-600">Our campaign focuses on restoring urban green cover, improving air quality, and creating community forests. Every tree you sponsor will be tracked and reported.</p>
+        </div>
+      </section>
+
+      
+      <section id="impact" class="mt-12">
+        <h3 class="text-2xl font-bold">Our Impact</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-4">
+          <div class="p-4 bg-green-50 rounded-lg text-center">
+            <div class="text-3xl font-extrabold">12,345</div>
+            <div class="text-slate-600">Trees Planted</div>
+          </div>
+          <div class="p-4 bg-green-50 rounded-lg text-center">
+            <div class="text-3xl font-extrabold">8,210</div>
+            <div class="text-slate-600">Volunteers Engaged</div>
+          </div>
+          <div class="p-4 bg-green-50 rounded-lg text-center">
+            <div class="text-3xl font-extrabold">1,230</div>
+            <div class="text-slate-600">Hectares Restored</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-12 bg-white rounded-lg p-6 border">
+        <h3 class="text-xl font-bold mb-4">Plant a Tree Today</h3>
+        <form id="plantForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <input required name="name" placeholder="Your name" class="p-3 border rounded" />
+          <input required name="email" placeholder="Email" type="email" class="p-3 border rounded" />
+          <input required name="number" placeholder="Number of trees" type="number" min="1" value="1" class="p-3 border rounded" />
+          <div class="md:col-span-3 text-right">
+            <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded">Submit</button>
+          </div>
+        </form>
+      </section>
+
+      <footer class="mt-6 text-center text-sm text-slate-500">© <span id="year"></span> GreenRoot. All rights reserved.</footer>
+    </div>
+  </main>
+
+  
+  <div id="cartFab" class="fixed right-4 bottom-6 bg-white rounded-lg shadow-lg p-4 w-80 max-w-xs">
+    <div class="flex items-center justify-between">
+      <div class="font-semibold">Cart</div>
+      <div class="text-sm text-slate-500">Total: <span id="totalPrice">$0.00</span></div>
+    </div>
+    <div id="cartList" class="mt-3 space-y-2 max-h-40 overflow-auto"></div>
+  </div>
+
+  
+  <div id="modal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-30">
+    <div class="bg-white rounded-lg max-w-2xl w-full p-6">
+      <button id="modalClose" class="ml-auto block text-slate-500">✖</button>
+      <div id="modalContent" class="mt-2"></div>
+    </div>
+  </div>
+
+  
+  <div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-20 z-40"></div>
+
+  <script>
+   
+    const SAMPLE_TREES = [
+      { id:1, name:'Neem', short:'Hardy shade tree', category:'Street', price:10, image:'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=60', description:'Neem is a hardy, fast-growing tree that provides shade and medicinal benefits.' },
+      { id:2, name:'Mango', short:'Fruit-bearing', category:'Fruit', price:25, image:'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=801&q=60', description:'Mango trees provide delicious fruit and good canopy.' },
+      { id:3, name:'Oak', short:'Long-living native', category:'Forest', price:40, image:'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=802&q=60', description:'Oak is a long-living tree excellent for reforestation projects.' },
+      { id:4, name:'Guava', short:'Small fruit tree', category:'Fruit', price:15, image:'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=803&q=60', description:'Guava is a compact fruit tree perfect for home gardens.' },
+      { id:5, name:'Maple', short:'Colorful foliage', category:'Street', price:30, image:'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=804&q=60', description:'Maple adds seasonal color and is great for urban avenues.' },
+      { id:6, name:'Acacia', short:'Nitrogen fixer', category:'Forest', price:18, image:'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=805&q=60', description:'Acacia helps soil fertility and fights erosion.' }
+    ];
+
+ 
+    let categories = [];
+    let activeCategory = null;
+    let cart = [];
+
+    
+    const categoriesEl = document.getElementById('categories');
+    const cardsGrid = document.getElementById('cardsGrid');
+    const loadingIndicator = document.getElementById('loadingIndicator');
+    const cartList = document.getElementById('cartList');
+    const totalPriceEl = document.getElementById('totalPrice');
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modalContent');
+    const toast = document.getElementById('toast');
+
+    
+    function showLoading(on=true){
+      if(on){ loadingIndicator.classList.remove('opacity-0','invisible'); }
+      else { loadingIndicator.classList.add('opacity-0','invisible'); }
+    }
+
+    function showToast(message){
+      const el = document.createElement('div');
+      el.className = 'toast bg-slate-900 text-white px-4 py-2 rounded shadow mb-2';
+      el.textContent = message;
+      toast.appendChild(el);
+      setTimeout(()=>{ el.remove() }, 2500);
+    }
+
+    function fetchTrees(){
+      showLoading(true);
+      return new Promise(res => setTimeout(()=>{ res(SAMPLE_TREES); showLoading(false); }, 700));
+    }
+
+    
+    function renderCategories(trees){
+      const set = new Set(trees.map(t=>t.category));
+      categories = ['All', ...Array.from(set)];
+      categoriesEl.innerHTML = '';
+      categories.forEach(cat =>{
+        const btn = document.createElement('button');
+        btn.textContent = cat;
+        btn.className = 'text-left px-3 py-2 rounded hover:bg-green-50';
+        btn.addEventListener('click', ()=>{
+          setActiveCategory(cat);
+          loadTreesByCategory(cat);
+        });
+        categoriesEl.appendChild(btn);
+      });
+ 
+      setActiveCategory('All');
+    }
+
+    function setActiveCategory(cat){
+      activeCategory = cat;
+      Array.from(categoriesEl.children).forEach(btn => {
+        if(btn.textContent === cat) btn.classList.add('bg-green-600','text-white');
+        else { btn.classList.remove('bg-green-600','text-white'); }
+      });
+    }
+
+    
+    async function loadTreesByCategory(cat){
+      showLoading(true);
+      await new Promise(r=>setTimeout(r,300));
+      const trees = SAMPLE_TREES.filter(t => cat==='All' ? true : t.category===cat);
+      renderCards(trees);
+      showLoading(false);
+    }
+
+    
+    function renderCards(trees){
+      cardsGrid.innerHTML = '';
+      if(trees.length===0){ cardsGrid.innerHTML = '<div class="p-6 text-center text-slate-500">No trees found in this category.</div>'; return }
+      trees.forEach(tree=>{
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-lg shadow p-4 flex flex-col';
+        card.innerHTML = `
+          <img src="${tree.image}" alt="${tree.name}" class="h-40 w-full object-cover rounded" />
+          <div class="mt-3 flex-1">
+            <h4 class="text-lg font-semibold cursor-pointer underline name-link" data-id="${tree.id}">${tree.name}</h4>
+            <p class="text-sm text-slate-500">${tree.short}</p>
+            <div class="mt-2 text-xs text-slate-400">Category: ${tree.category}</div>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <div class="font-bold">$${tree.price.toFixed(2)}</div>
+            <button class="addBtn bg-green-600 text-white px-3 py-1 rounded" data-id="${tree.id}">Add to Cart</button>
+          </div>
+        `;
+        cardsGrid.appendChild(card);
+      });
+
+   
+      Array.from(document.querySelectorAll('.addBtn')).forEach(b=>{
+        b.addEventListener('click', ()=>{
+          const id = Number(b.dataset.id);
+          addToCart(id);
+        });
+      });
+      Array.from(document.querySelectorAll('.name-link')).forEach(el=>{
+        el.addEventListener('click', ()=>{
+          const id = Number(el.dataset.id);
+          openModalFor(id);
+        });
+      });
+    }
+
+ 
+    function openModalFor(id){
+      const tree = SAMPLE_TREES.find(t=>t.id===id);
+      modalContent.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <img src="${tree.image}" alt="${tree.name}" class="w-full h-48 object-cover rounded">
+          <div class="md:col-span-2">
+            <h3 class="text-2xl font-bold">${tree.name}</h3>
+            <p class="mt-2 text-slate-600">${tree.description}</p>
+            <div class="mt-4 text-lg font-semibold">Price: $${tree.price.toFixed(2)}</div>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    document.getElementById('modalClose').addEventListener('click', ()=>{ modal.classList.add('hidden'); modal.classList.remove('flex'); });
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } });
+
+    
+    function addToCart(id){
+      const tree = SAMPLE_TREES.find(t=>t.id===id);
+      cart.push({...tree});
+      renderCart();
+      showToast(`Added: ${tree.name}`); 
+
+    function removeFromCart(index){
+      if(index>=0 && index<cart.length){
+        const removed = cart.splice(index,1)[0];
+        renderCart();
+        showToast(`Removed: ${removed.name}`);
+      }
+    }
+
+    function renderCart(){
+      cartList.innerHTML = '';
+      cart.forEach((item, idx)=>{
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between bg-white border rounded p-2';
+        row.innerHTML = `<div class='text-sm'>${item.name} <div class='text-xs text-slate-400'>$${item.price.toFixed(2)}</div></div><button class='text-red-500 remove' data-idx='${idx}'>❌</button>`;
+        cartList.appendChild(row);
+      });
+      Array.from(document.querySelectorAll('.remove')).forEach(b=>{
+        b.addEventListener('click', ()=>{ removeFromCart(Number(b.dataset.idx)); });
+      });
+      const total = cart.reduce((s,i)=>s+i.price,0);
+      totalPriceEl.textContent = '$' + total.toFixed(2);
+    }
+
+
+    (async function init(){
+      document.getElementById('year').textContent = new Date().getFullYear();
+      showLoading(true);
+      const trees = await fetchTrees();
+      renderCategories(trees);
+      await loadTreesByCategory('All');
+    })();
+
+
+    const plantBtns = [document.getElementById('plantNowBtn'), document.getElementById('bannerPlantBtn')];
+    plantBtns.forEach(b=>b.addEventListener('click', ()=>{ document.getElementById('plantForm').scrollIntoView({behavior:'smooth'}); }));
+
+
+    document.getElementById('plantForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      showToast(`Thanks ${fd.get('name')}! We'll plant ${fd.get('number')} tree(s).`);
+      e.target.reset();
+    });
+
+
+    document.addEventListener('keydown',(e)=>{ if(e.key==='Escape'){ modal.classList.add('hidden'); modal.classList.remove('flex'); } });
+  </script>
+</body>
+</html>
